@@ -1,13 +1,5 @@
 import type { RawJob } from "./types";
-import { isInLowerMainland } from "./types";
-
-const SEARCH_TERMS = [
-  "instructional designer",
-  "learning designer",
-  "educational technology",
-  "training coordinator",
-  "learning and development",
-];
+import { isInLowerMainland, SEARCH_TERMS } from "./types";
 
 interface AdzunaJob {
   id?: string | number;

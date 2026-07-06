@@ -11,38 +11,92 @@ export interface RawJob {
 }
 
 /**
+ * Search queries sent to sources that need an explicit search term (Workday,
+ * Job Bank, Adzuna) — one request per term, merged and deduped by the
+ * caller. Deliberately broader than just "instructional designer" so
+ * corporate-training/L&D roles surface too, not just EdTech-industry
+ * titles. Shared across sources so a broadening only needs to happen once.
+ */
+export const SEARCH_TERMS = [
+  "instructional designer",
+  "learning designer",
+  "educational technology",
+  "corporate trainer",
+  "learning and development",
+  "training coordinator",
+  "curriculum developer",
+  "onboarding specialist",
+];
+
+/**
  * Phrases we consider relevant to educational technology / learning design /
- * training roles. A job matches if any phrase appears in its title or
- * description (case-insensitive). Kept in one place so every source filters
+ * training roles — including the corporate-training-adjacent roles a K-12
+ * educator could realistically move into (not just EdTech-industry titles).
+ * A job matches if any phrase appears in its title or description
+ * (case-insensitive). Kept in one place so every source filters
  * consistently.
  */
 export const KEYWORDS = [
+  // instructional/learning design
   "instructional design",
   "instructional designer",
   "learning design",
   "learning designer",
   "learning experience design",
+  "curriculum design",
+  "curriculum developer",
+  "curriculum specialist",
+  "curriculum coordinator",
+  "instructional technology",
+  "learning technologist",
+  "educational technologist",
+
+  // edtech
   "educational technology",
   "education technology",
   "edtech",
   "ed tech",
   "e-learning",
   "elearning",
-  "learning technologist",
-  "educational technologist",
+  "learning management system",
+
+  // corporate training / L&D — the K-12-to-corporate transition roles
+  "corporate trainer",
+  "corporate training",
   "training coordinator",
   "training specialist",
+  "training manager",
   "training and development",
+  "training facilitator",
   "learning and development",
-  "curriculum design",
-  "curriculum developer",
+  "learning facilitator",
+  "learning consultant",
+  "learning operations",
+  "talent development",
+  "employee development",
+  "employee training",
+  "professional development coordinator",
+  "professional development specialist",
   "faculty development",
-  "instructional technology",
-  "learning management system",
+  "onboarding specialist",
+  "onboarding coordinator",
+  "people development",
+  "technical trainer",
+  "sales trainer",
+  "customer education",
+  "customer training",
 ];
 
 export function matchesKeywords(...texts: (string | null | undefined)[]): boolean {
-  const haystack = texts.filter(Boolean).join(" ").toLowerCase();
+  // Job titles very commonly write "&" instead of "and" (e.g. "Learning &
+  // Development Manager") — normalize so our "learning and development"
+  // style phrases still match.
+  const haystack = texts
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase()
+    .replace(/&/g, " and ")
+    .replace(/\s+/g, " ");
   return KEYWORDS.some((k) => haystack.includes(k));
 }
 

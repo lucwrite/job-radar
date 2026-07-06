@@ -1,13 +1,6 @@
 import { fetchWorkdayJobs } from "./workday";
+import { SEARCH_TERMS } from "./types";
 import type { RawJob } from "./types";
-
-const SEARCH_TERMS = [
-  "instructional designer",
-  "learning designer",
-  "educational technology",
-  "training",
-  "learning and development",
-];
 
 export async function fetchUbcJobs(): Promise<RawJob[]> {
   return fetchWorkdayJobs({

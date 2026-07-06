@@ -1,14 +1,6 @@
 import * as cheerio from "cheerio";
 import type { RawJob } from "./types";
-import { matchesKeywords, isInLowerMainland } from "./types";
-
-const SEARCH_TERMS = [
-  "instructional designer",
-  "learning designer",
-  "educational technology",
-  "training coordinator",
-  "learning and development",
-];
+import { matchesKeywords, isInLowerMainland, SEARCH_TERMS } from "./types";
 
 /**
  * Job Bank (jobbank.gc.ca) is the Government of Canada's national job
