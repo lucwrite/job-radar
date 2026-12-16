@@ -1,14 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
+import { gateToken, safeEqual } from "@/lib/gate";
 
-const PASSWORD = "adhdcode";
 
 export async function POST(req: NextRequest) {
   const body = await req.json().catch(() => null);
-  if (body?.password !== PASSWORD) {
+  const expected = process.env.SITE_PASSWORD;
+  const password = typeof body?.password === "string" ? body.password : "";
+  if (!expected || !safeEqual(password, expected)) {
     return NextResponse.json({ error: "Wrong password" }, { status: 401 });
   }
   const res = NextResponse.json({ ok: true });
-  res.cookies.set("jobradar_auth", "1", {
+  res.cookies.set("jobradar_auth", await gateToken(expected), {
     path: "/",
     httpOnly: true,
     sameSite: "strict",
